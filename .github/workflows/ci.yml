@@ -191,14 +191,16 @@ jobs:
           deps
         key: ${{ runner.os }}-mix-${{ matrix.otp }}-${{ matrix.elixir }}-${{ hashFiles('**/mix.lock') }}
         restore-keys: ${{ runner.os }}-mix-${{ matrix.otp }}-${{ matrix.elixir }}-
+    # Check before anything else fetches dependencies. A plain `mix deps.get`
+    # can rewrite an outdated mix.lock, and the check would then pass.
+    - name: Check that mix.lock is up to date
+      run: mix deps.get --check-locked
+      if: ${{ matrix.lint }}
     - name: Install and compile dependencies
       if: steps.cache-deps.outputs.cache-hit != 'true'
       run: |
         # shellcheck disable=SC1010
         mix do deps.get, deps.compile
-    - name: Check that mix.lock is up to date
-      run: mix deps.get --check-locked
-      if: ${{ matrix.lint }}
     - name: Check that files are formatted
       run: mix format --check-formatted
       if: ${{ matrix.lint }}

@@ -18,7 +18,7 @@ automatically.
 mix deps.get   # first-time setup: fetch all dependencies
 ```
 
-CI tests the matrix Elixir 1.17–1.20 × OTP 25–29. The lint checks (format,
+CI tests the matrix Elixir 1.17–1.20 × OTP 26–29. The lint checks (format,
 credo, unused deps) run only on the Elixir 1.20 / OTP 29 combination.
 Dialyzer runs as a separate CI job on the `.tool-versions` pins, with the
 PLT cached in `_build`.

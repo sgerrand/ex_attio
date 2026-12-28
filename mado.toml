@@ -1,6 +1,6 @@
 [lint]
 respect-ignore = true
-respect-gitignore = true
+respect-gitignore = "repository-only"
 exclude = ["./CHANGELOG.md"]
 
 # Enabled rules. Two markdownlint rules are intentionally omitted to disable them:

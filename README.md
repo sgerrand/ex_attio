@@ -59,7 +59,7 @@ for attribute value formats.
 
 ### Prerequisites
 
-This project targets Elixir ~> 1.17 and OTP 25–29. The exact versions used for
+This project targets Elixir ~> 1.17 and OTP 26–29. The exact versions used for
 development are pinned in `.tool-versions`:
 
 - Erlang 29.0.3

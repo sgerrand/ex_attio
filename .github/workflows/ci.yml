@@ -205,6 +205,9 @@ jobs:
     - name: Check for unused dependencies
       run: mix deps.unlock --check-unused
       if: ${{ matrix.lint }}
+    - name: Check for retired packages and security advisories
+      run: mix hex.audit
+      if: ${{ matrix.lint }}
     - name: Compile code
       run: mix compile --warnings-as-errors
     - name: Run static code analysis

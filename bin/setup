@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-brew install actionlint check-jsonschema lefthook
+brew install check-jsonschema lefthook
+brew tap jdx/arbitre https://github.com/jdx/arbitre
+brew install --cask jdx/arbitre/arbitre
 brew tap akiomik/mado https://github.com/akiomik/mado.git
 brew install mado
 lefthook install

@@ -12,7 +12,7 @@ permissions:
 jobs:
   required:
     name: Required
-    needs: [dialyzer, docs, lint-markdown, test]
+    needs: [dialyzer, docs, lint-github-actions, lint-markdown, test]
     # Run even when a needed job fails. A skipped job counts as passing for
     # required status checks, so this job must fail instead of being skipped.
     if: always()
@@ -137,6 +137,19 @@ jobs:
         mix do deps.get --only ${{ env.MIX_ENV }}, deps.compile
     - name: Run Dialyzer
       run: mix dialyzer --format github
+
+  lint-github-actions:
+    name: Lint GitHub Actions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - uses: jdx/arbitre@7a7f6425ae6be844ae1f26b08d837b41a190ba15 # v3.3.0
 
   lint-markdown:
     name: Markdown lint

@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.7](https://github.com/sgerrand/ex_attio/compare/v0.3.6...v0.3.7) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** clear security advisories and audit packages in CI ([#54](https://github.com/sgerrand/ex_attio/issues/54)) ([0cec0ba](https://github.com/sgerrand/ex_attio/commit/0cec0bac3b91e677e5272859f5bdf2d0ea13891d))
+
 ## [0.3.6](https://github.com/sgerrand/ex_attio/compare/v0.3.5...v0.3.6) (2026-10-27)
 
 

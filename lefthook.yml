@@ -8,7 +8,7 @@ pre-commit:
       glob: ".github/dependabot.{yml,yaml}"
       run: check-jsonschema --builtin-schema vendor.dependabot {staged_files}
     check-github-workflows:
-      glob: ".github/workflows/*.yml"
+      glob: ".github/workflows/*.{yml,yaml}"
       run: check-jsonschema --builtin-schema vendor.github-workflows {staged_files}
     check-release-please-config:
       glob: "release-please-config.json"
